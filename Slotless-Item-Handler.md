@@ -22,3 +22,34 @@ When extending this class, efficient implementations of `getNonFullSlotWithItemS
 CyclopsCore provides an example implementation of this in the [`IndexedSlotlessItemHandlerWrapper`](https://github.com/CyclopsMC/CyclopsCore/blob/master-1.9/src/main/java/org/cyclops/cyclopscore/inventory/IndexedSlotlessItemHandlerWrapper.java), which requires the presence of a [`IndexedInventory`](https://github.com/CyclopsMC/CyclopsCore/blob/master-1.9/src/main/java/org/cyclops/cyclopscore/inventory/IndexedInventory.java).
 
 ## Capability Consumers
+Example usage of the capability for inserting a list of items:
+```
+if (tile.hasCapability(SLOTLESS_ITEMHANDLER, side)) {
+    ISlotlessItemHandler handler = tile.getCapability(SLOTLESS_ITEMHANDLER, side);
+    for (ItemStack itemStack : myList) {
+        if (handler.insertItem(itemStack, true)) {
+            handler.insertItem(itemStack, false);
+        }
+    }
+}
+```
+
+Example usage of the capability for extracting stacks of items to a list:
+```
+if (tile.hasCapability(SLOTLESS_ITEMHANDLER, side)) {
+    ISlotlessItemHandler handler = tile.getCapability(SLOTLESS_ITEMHANDLER, side);
+    while (handler.extractItem(64, true)) {
+        myList.add(handler.extractItem(64, false));
+    }
+}
+```
+
+Example usage of the capability for extracting items matching an item by damage value and NBT to a list:
+```
+if (tile.hasCapability(SLOTLESS_ITEMHANDLER, side)) {
+    ISlotlessItemHandler handler = tile.getCapability(SLOTLESS_ITEMHANDLER, side);
+    while (handler.extractItem(myStack, ItemMatch.DAMAGE | ItemMatch.NBT, true)) {
+        myList.add(handler.extractItem(myStack, false));
+    }
+}
+```
