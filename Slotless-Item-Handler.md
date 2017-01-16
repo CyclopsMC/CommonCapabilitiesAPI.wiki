@@ -11,3 +11,14 @@ This does not scale very well for naive item transfer algorithms that use the de
 because this requires continuous looping over all slots.
 When using the `ISlotlessItemHandler`, the responsibility for extracting and inserting items lies with the Colossal Chests,
 which is able to perform indexing over its items which allows efficient actions through the capability.
+
+## Capability Providers
+
+[`DefaultSlotlessItemHandlerWrapper`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.9/capability/itemhandler/DefaultSlotlessItemHandlerWrapper.java) provides a naive implementation of the capability that wraps around a `IItemHandler`.
+For inventories with a large amount of slots, this will not scale well because of the non-intelligent implementation.
+
+[`SlotlessItemHandlerWrapper`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.9/capability/itemhandler/SlotlessItemHandlerWrapper.java) is an abstract implementation of the capability.
+When extending this class, efficient implementations of `getNonFullSlotWithItemStack`, `getNonEmptySlotWithItemStack`, `getEmptySlot` and `getNonEmptySlot` are required.
+CyclopsCore provides an example implementation of this in the [`IndexedSlotlessItemHandlerWrapper`](https://github.com/CyclopsMC/CyclopsCore/blob/master-1.9/src/main/java/org/cyclops/cyclopscore/inventory/IndexedSlotlessItemHandlerWrapper.java), which requires the presence of a [`IndexedInventory`](https://github.com/CyclopsMC/CyclopsCore/blob/master-1.9/src/main/java/org/cyclops/cyclopscore/inventory/IndexedInventory.java).
+
+## Capability Consumers
