@@ -1,5 +1,7 @@
 As of CommonCapabilities 2.0.0, _IngredientComponent_ was introduced as an abstraction layer over "ingredients" such as  _items_ and _fluids_. It offers a way to interact with any kind of ingredient in a generic way, and new types of ingredients can simply be added by implementing a couple methods.
 
+One example of where this abstraction is beneficial, is the [`IIngredientComponentStorage`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/storage/IIngredientComponentStorage.java) interface, which is an abstract way of handling with _storages_, such as item or fluid handler capabilities.
+
 # Basics
 
 Each [`IngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponent.java) represents a type of ingredient.
@@ -47,7 +49,6 @@ The table below show several examples of how (`Integer`) match conditions can be
 | `new ItemStack(Items.BOW, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.ITEM`  | false   |
 | `new ItemStack(Items.BOW, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.STACKSIZE`  | true   |
 
-
 # Capabilities
 
 Each ingredient component is a capability provider.
@@ -55,6 +56,13 @@ As such, it can hold capabilities of any type.
 
 Capabilities can be attached using the [`AttachCapabilitiesEventIngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/capability/AttachCapabilitiesEventIngredientComponent.java) event.
 
-# Storage Capability Wrappers
+# Storage
 
-TODO
+The [`IIngredientComponentStorage`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/storage/IIngredientComponentStorage.java) interface allows abstract storage of ingredients.
+It is a way to generically interact with for example the `IItemHandler` and `IFluidHandler` interfaces.
+
+The easiest way to use this abstraction, is by converting capabilities to an `IIngredientComponentStorage` via the `IngredientComponent#getStorage()` method. For example:
+```java
+IIngredientComponentStorage<ItemStack, Integer> myStorage = IngredientComponent.ITEMSTACK
+    .getStorage(myTileEntity, EnumFacing.EAST);
+```
