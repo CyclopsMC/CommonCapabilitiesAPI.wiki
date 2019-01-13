@@ -21,7 +21,7 @@ When a new ingredient component is constructed, four things are required:
 * `ResourceLocation`: A unique name
 * [`IIngredientMatcher`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IIngredientMatcher.java): A helper class to handle and match instances of this type.
 * [`IIngredientSerializer`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IIngredientSerializer.java): A helper class to (de)serialize instances of this type to and from NBT.
-* `List<IngredientComponentCategoryType<T, M, ?>>`: A list of [`IngredientComponentCategoryType`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponentCategoryType.java)'s an instance is composed of. This is used to internally to efficiently compare instances with each other.
+* `List<IngredientComponentCategoryType<T, M, ?>>`: A list of [`IngredientComponentCategoryType`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponentCategoryType.java)'s an instance is composed of, and what its link with the [match condition](#match-conditions) is. This is used to internally to efficiently compare instances with each other.
 
 An example of how CommonCapabilities instantiates ingredient components can be found here: https://github.com/CyclopsMC/CommonCapabilities/blob/master-1.12/src/main/java/org/cyclops/commoncapabilities/IngredientComponents.java
 
