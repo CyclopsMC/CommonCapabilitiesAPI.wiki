@@ -4,7 +4,7 @@ One example of where this API is beneficial, is the [`IIngredientComponentStorag
 
 Another example where this is used is in the CyclopsCore [Ingredient Collections API](https://github.com/CyclopsMC/CyclopsCore/wiki/Ingredient-Collections), which is a set of interfaces and classes that make it possible to store and query ingredient component instances in a generic way
 
-The motivation behind this Ingredient Components API is that logic for handling things like items, fluids and energy is very similar. Instead of writing really similar code for each of these types, it is better to write all of this code _once_, but in an _abstract way_, so that it can be _reused_ for each type. Furthermore, writing this logic only once reduced the chances of bugs. This abstract has been [fully unit-tested](https://github.com/CyclopsMC/CommonCapabilities/tree/master-1.12/src/test/java/org/cyclops/commoncapabilities/ingredient) to make this abstraction as robust as possible.
+The motivation behind this Ingredient Components API is that logic for handling things like items, fluids and energy is very similar. Instead of writing really similar code for each of these types, it is better to write all of this code _once_, but in an _abstract way_, so that it can be _reused_ for each type. Furthermore, writing this logic only once reduces the chances of bugs. This abstract has been [fully unit-tested](https://github.com/CyclopsMC/CommonCapabilities/tree/master-1.12/src/test/java/org/cyclops/commoncapabilities/ingredient) to make this abstraction as robust as possible.
 
 # Basics
 
