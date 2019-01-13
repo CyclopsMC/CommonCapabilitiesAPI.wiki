@@ -66,3 +66,13 @@ The easiest way to use this abstraction, is by converting capabilities to an `II
 IIngredientComponentStorage<ItemStack, Integer> myStorage = IngredientComponent.ITEMSTACK
     .getStorage(myTileEntity, EnumFacing.EAST);
 ```
+
+At the time of writing, the following capabilities can be converted for the given ingredient components:
+
+| Ingredient component             | Capabilities |
+|----------------------------------|--------------|
+| `IngredientComponent.ItemStack`  | `IItemHandler`, `ISlotlessItemHandler` |
+| `IngredientComponent.FluidStack` | `IFluidHandler`, `IFluidHandlerItem` |
+| `IngredientComponent.Energy`     | `IEnergyStorage` |
+
+Support for new capabilities can be added via `IngredientComponent#setStorageWrapperHandler()`.
