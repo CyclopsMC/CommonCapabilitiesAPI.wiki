@@ -32,3 +32,14 @@ All ingredient components are available in an `IForgeRegistry` (`IngredientCompo
 # Match Conditions
 
 TODO
+
+# Capabilities
+
+Each ingredient component is a capability provider.
+As such, it can hold capabilities of any type.
+
+Capabilities can be attached using the [`AttachCapabilitiesEventIngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/capability/AttachCapabilitiesEventIngredientComponent.java) event.
+
+# Storage Capability Wrappers
+
+TODO
