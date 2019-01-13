@@ -7,7 +7,7 @@ Each [`IngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/
 ## Parameters
 
 According to the Java class, each ingredient component has two parameters: `T` and `M`.
-`T` represents the type of _instances_, while `M` represents the type of [_match condition_](#MatchConditions).
+`T` represents the type of _instances_, while `M` represents the type of [_match condition_](#match-conditions).
 
 ## Registry
 
