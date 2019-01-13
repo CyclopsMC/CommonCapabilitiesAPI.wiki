@@ -31,7 +31,22 @@ All ingredient components are available in an `IForgeRegistry` (`IngredientCompo
 
 # Match Conditions
 
-TODO
+A match condition for an ingredient component can be used to compare instances by.
+
+For example, the match condition for items is a bit sequence represented by an `Integer`.
+All relevant bits for items can be found in [`ItemMatch`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/capability/itemhandler/ItemMatch.java).
+
+The table below show several examples of how (`Integer`) match conditions can be used to compare items.
+
+| Instance 1                      | Instance 2                      | Match Condition   | Result |
+|---------------------------------|---------------------------------|-------------------|--------|
+| `new ItemStack(Items.APPLE, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.EXACT` | true   |
+| `new ItemStack(Items.APPLE, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.ITEM`  | true   |
+| `new ItemStack(Items.APPLE, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.STACKSIZE`  | true   |
+| `new ItemStack(Items.BOW, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.EXACT`  | false   |
+| `new ItemStack(Items.BOW, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.ITEM`  | false   |
+| `new ItemStack(Items.BOW, 1)` | `new ItemStack(Items.APPLE, 1)` | `ItemMatch.STACKSIZE`  | true   |
+
 
 # Capabilities
 
