@@ -1,8 +1,10 @@
-As of CommonCapabilities 2.0.0, _IngredientComponent_ was introduced as an abstraction layer over "ingredients" such as  _items_ and _fluids_. It offers a way to interact with any kind of ingredient in a generic way, and new types of ingredients can simply be added by implementing a couple methods.
+As of CommonCapabilities 2.0.0, _IngredientComponent_ was introduced as an abstraction layer over "ingredients" such as  _items_ and _fluids_. This Ingredient Components API offers a way to interact with any kind of ingredient in a generic way, and new types of ingredients can simply be added by implementing a couple methods.
 
-One example of where this abstraction is beneficial, is the [`IIngredientComponentStorage`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/storage/IIngredientComponentStorage.java) interface, which is an abstract way of handling with _storages_, such as item or fluid handler capabilities.
+One example of where this API is beneficial, is the [`IIngredientComponentStorage`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/storage/IIngredientComponentStorage.java) interface, which is an abstract way of handling with _storages_, such as item or fluid handler capabilities.
 
-The motivation behind this abstraction is that logic for handling things like items, fluids and energy is very similar. Instead of writing really similar code for each of these types, it is better to write all of this code _once_, but in an _abstract way_, so that it can be _reused_ for each type. Furthermore, writing this logic only once reduced the chances of bugs. This abstract has been [fully unit-tested](https://github.com/CyclopsMC/CommonCapabilities/tree/master-1.12/src/test/java/org/cyclops/commoncapabilities/ingredient) to make this abstraction as robust as possible.
+Another example where this is used is in the CyclopsCore [Ingredient Collections API](https://github.com/CyclopsMC/CyclopsCore/wiki/Ingredient-Collections), which is a set of interfaces and classes that make it possible to store and query ingredient component instances in a generic way
+
+The motivation behind this Ingredient Components API is that logic for handling things like items, fluids and energy is very similar. Instead of writing really similar code for each of these types, it is better to write all of this code _once_, but in an _abstract way_, so that it can be _reused_ for each type. Furthermore, writing this logic only once reduced the chances of bugs. This abstract has been [fully unit-tested](https://github.com/CyclopsMC/CommonCapabilities/tree/master-1.12/src/test/java/org/cyclops/commoncapabilities/ingredient) to make this abstraction as robust as possible.
 
 # Basics
 
