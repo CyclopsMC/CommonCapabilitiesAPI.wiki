@@ -21,7 +21,7 @@ When a new ingredient component is constructed, four things are required:
 * `ResourceLocation`: A unique name
 * `IIngredientMatcher`: A helper class to handle and match instances of this type.
 * `IIngredientSerializer`: A helper class to (de)serialize instances of this type to and from NBT.
-* `List<IngredientComponentCategoryType<T, M, ?>>`: A list of [`IngredientComponentCategoryType`]'s an instance is composed of. This is used to internally to efficiently compare instances with each other.
+* `List<IngredientComponentCategoryType<T, M, ?>>`: A list of [`IngredientComponentCategoryType`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponentCategoryType.java)'s an instance is composed of. This is used to internally to efficiently compare instances with each other.
 
 ## Registry
 
