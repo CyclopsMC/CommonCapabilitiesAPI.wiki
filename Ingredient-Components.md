@@ -2,13 +2,26 @@ As of CommonCapabilities 2.0.0, _IngredientComponent_ was introduced as an abstr
 
 # Basics
 
-Each [`IngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponent.java) represents a type of ingredient. By default CommonCapabilities will provide instances for items (`IngredientComponent.ITEMSTACK`), fluids (`IngredientComponent.FLUIDSTACK`) and energy (`IngredientComponent.ENERGY`).
+Each [`IngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponent.java) represents a type of ingredient.
+As such, each ingredient component should only be created once,
+and should be saved for later usage.
 
-## Parameters
+By default CommonCapabilities will provide instances for items (`IngredientComponent.ITEMSTACK`), fluids (`IngredientComponent.FLUIDSTACK`) and energy (`IngredientComponent.ENERGY`).
+
+## Generic Types
 
 According to the Java class, each ingredient component has two parameters: `T` and `M`.
 `T` represents the type of _instances_, for example, `ItemStack` or `FluidStack`.
 `M` represents the type of [_match condition_](#match-conditions), an object that is used internally to compare different instances by, for example `Integer` or `Boolean`.
+
+## Parameters
+
+When a new ingredient component is constructed, four things are required:
+
+* `ResourceLocation`: A unique name
+* `IIngredientMatcher`: A helper class to handle and match instances of this type.
+* `IIngredientSerializer`: A helper class to (de)serialize instances of this type to and from NBT.
+* `List<IngredientComponentCategoryType<T, M, ?>>`: A list of [`IngredientComponentCategoryType`]'s an instance is composed of. This is used to internally to efficiently compare instances with each other.
 
 ## Registry
 
