@@ -1,6 +1,6 @@
-As of CommonCapabilities 2.0.0, _IngredientComponent_ was introduced as an abstraction layer over "ingredients" such as  _items_ and _fluids_. This Ingredient Components API offers a way to interact with any kind of ingredient in a generic way, and new types of ingredients can simply be added by implementing a couple methods.
+As of CommonCapabilities 2.0.0, [`IngredientComponent`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/IngredientComponent.html) was introduced as an abstraction layer over "ingredients" such as  _items_ and _fluids_. This Ingredient Components API offers a way to interact with any kind of ingredient in a generic way, and new types of ingredients can simply be added by implementing a couple methods.
 
-One example of where this API is beneficial, is the [`IIngredientComponentStorage`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/storage/IIngredientComponentStorage.java) interface, which is an abstract way of handling with _storages_, such as item or fluid handler capabilities.
+One example of where this API is beneficial, is the [`IIngredientComponentStorage`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/storage/IIngredientComponentStorage.html) interface, which is an abstract way of handling with _storages_, such as item or fluid handler capabilities.
 
 Another example where this is used is in the CyclopsCore [Ingredient Collections API](https://github.com/CyclopsMC/CyclopsCore/wiki/Ingredient-Collections), which is a set of interfaces and classes that make it possible to store and query ingredient component instances in a generic way
 
@@ -8,7 +8,7 @@ The motivation behind this Ingredient Components API is that logic for handling 
 
 # Basics
 
-Each [`IngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponent.java) represents a type of ingredient.
+Each [`IngredientComponent`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/IngredientComponent.html) represents a type of ingredient.
 As such, each ingredient component should only be created once,
 and should be saved for later usage.
 
@@ -25,9 +25,9 @@ According to the Java class, each ingredient component has two parameters: `T` a
 When a new ingredient component is constructed, four things are required:
 
 * `ResourceLocation`: A unique name
-* [`IIngredientMatcher`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IIngredientMatcher.java): A helper class to handle and match instances of this type.
-* [`IIngredientSerializer`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IIngredientSerializer.java): A helper class to (de)serialize instances of this type to and from NBT.
-* `List<IngredientComponentCategoryType<T, M, ?>>`: A list of [`IngredientComponentCategoryType`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/IngredientComponentCategoryType.java)'s an instance is composed of, and what its link with the [match condition](#match-conditions) is. This is used to internally to efficiently compare instances with each other.
+* [`IIngredientMatcher`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/IIngredientMatcher.html): A helper class to handle and match instances of this type.
+* [`IIngredientSerializer`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/IIngredientSerializer.html): A helper class to (de)serialize instances of this type to and from NBT.
+* `List<IngredientComponentCategoryType<T, M, ?>>`: A list of [`IngredientComponentCategoryType`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/IngredientComponentCategoryType.html)'s an instance is composed of, and what its link with the [match condition](#match-conditions) is. This is used to internally to efficiently compare instances with each other.
 
 An example of how CommonCapabilities instantiates ingredient components can be found here: https://github.com/CyclopsMC/CommonCapabilities/blob/master-1.12/src/main/java/org/cyclops/commoncapabilities/IngredientComponents.java
 
@@ -58,11 +58,11 @@ The table below show several examples of how (`Integer`) match conditions can be
 Each ingredient component is a capability provider.
 As such, it can hold capabilities of any type.
 
-Capabilities can be attached using the [`AttachCapabilitiesEventIngredientComponent`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/capability/AttachCapabilitiesEventIngredientComponent.java) event.
+Capabilities can be attached using the [`AttachCapabilitiesEventIngredientComponent`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/capability/AttachCapabilitiesEventIngredientComponent.html) event.
 
 # Storage
 
-The [`IIngredientComponentStorage`](https://github.com/CyclopsMC/CommonCapabilitiesAPI/blob/master-1.12/ingredient/storage/IIngredientComponentStorage.java) interface allows abstract storage of ingredients.
+The [`IIngredientComponentStorage`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/ingredient/storage/IIngredientComponentStorage.html) interface allows abstract storage of ingredients.
 It is a way to generically interact with for example the `IItemHandler` and `IFluidHandler` interfaces.
 
 The easiest way to use this abstraction, is by converting capabilities to an `IIngredientComponentStorage` via the `IngredientComponent#getStorage()` method. For example:
