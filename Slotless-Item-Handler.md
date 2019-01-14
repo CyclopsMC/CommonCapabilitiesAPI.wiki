@@ -19,7 +19,7 @@ For inventories with a large amount of slots, this will not scale well because o
 
 [`SlotlessItemHandlerWrapper`](http://cyclopsmc.github.io/CommonCapabilities/org/cyclops/commoncapabilities/api/capability/itemhandler/SlotlessItemHandlerWrapper.html) is an abstract implementation of the capability.
 When extending this class, efficient implementations of `getNonFullSlotWithItemStack`, `getNonEmptySlotWithItemStack`, `getEmptySlot` and `getNonEmptySlot` are required.
-CyclopsCore provides an example implementation of this in the [`IndexedSlotlessItemHandlerWrapper`](https://github.com/CyclopsMC/CyclopsCore/blob/master-1.9/src/main/java/org/cyclops/cyclopscore/inventory/IndexedSlotlessItemHandlerWrapper.java), which requires the presence of a [`IndexedInventory`](http://cyclopsmc.github.io/CyclopsCore/org/cyclops/cyclopscore/inventory/IndexedInventory.html).
+CyclopsCore provides an example implementation of this in the [`IndexedSlotlessItemHandlerWrapper`](http://cyclopsmc.github.io/CyclopsCore/org/cyclops/cyclopscore/inventory/IndexedSlotlessItemHandlerWrapper.html), which requires the presence of a [`IndexedInventory`](http://cyclopsmc.github.io/CyclopsCore/org/cyclops/cyclopscore/inventory/IndexedInventory.html).
 
 ## Capability Consumers
 Example usage of the capability for inserting a list of items:
